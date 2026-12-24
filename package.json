@@ -1,0 +1,61 @@
+{
+  "name": "dsh-lucia-theme",
+  "version": "1.0.19",
+  "type": "module",
+  "description": "Lucia: Pyroath (Punishing: Gray Raven) terminal theme for DSH: crimson-black and rose-gold skin, two bridal wallpapers, feathered sidebar portrait, clickable portrait crops, nine vows, and a wallpaper / avatar manager.",
+  "license": "CC-BY-NC-4.0",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "assets/*",
+    "docs/*",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE",
+    "CREDITS.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "author": "Evelyn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lin-Liszt/dsh-lucia-theme.git"
+  },
+  "homepage": "https://github.com/Lin-Liszt/dsh-lucia-theme#readme",
+  "bugs": {
+    "url": "https://github.com/Lin-Liszt/dsh-lucia-theme/issues"
+  },
+  "contributors": [
+    {
+      "name": "Evelyn",
+      "comment": "dsh-aemeath-theme, the functional blueprint of this fork"
+    },
+    {
+      "name": "EITAOT",
+      "url": "https://github.com/EITAOT/dsh-yeermu-theme",
+      "comment": "original dsh-yeermu-theme this fork is based on"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# 许可证
+
+本主题（下称「本作品」，包名 `dsh-lucia-theme`）采用
+
+**Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）**
+
+- 协议全文（官方，以此为准）：https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- 人类可读摘要：https://creativecommons.org/licenses/by-nc/4.0/
+
+## 署名链
+
+| 角色 | 署名 | 作品 |
+|---|---|---|
+| 原始结构 | **EITAOT** | `dsh-yeermu-theme`（曳尔沐主题）<br>https://github.com/EITAOT/dsh-yeermu-theme |
+| 功能蓝本与上游样式 | **Evelyn** | `dsh-aemeath-theme`（爱弥斯 · 星辉终端，1.9.16） |
+| 本版本 | Lucia Theme 改造 | `dsh-lucia-theme`（露西亚 · 誓焰终端） |
+
+本作品基于 Evelyn 的 `dsh-aemeath-theme` 改造，后者又基于 EITAOT 的曳尔沐主题的代码结构、样式骨架与构建方式。本版本保留主题的完整功能结构（壁纸 / 头像管理、场景切换、透明与玻璃卡片、设置、角色扮演、天气、余额、上下文面板、开屏等），并重新制作了配色、视觉素材、侧栏立绘、头像、图标、九句誓言、界面文案与角色卡。
+
+## 你被允许
+
+- 复制、分发、修改本作品；
+- 用于个人学习、研究与欣赏。
+
+## 你必须
+
+- **署名**：保留 EITAOT（原始作者）、Evelyn（功能蓝本作者）的署名；
+- **注明修改**：说明本作品基于原作品修改而来；
+- **非商业**：不得用于任何商业目的，包括售卖、付费分发、嵌入商业产品、以广告收益为目的的发布。
+
+## 不在本许可证范围内的内容
+
+角色、世界观、官方美术、用户提供的原画、Wallpaper Engine 工坊壁纸与上游字体等素材的版权归各自权利方所有，**不由本许可证授权**。详见 [NOTICE.md](NOTICE.md) 与 [CREDITS.md](CREDITS.md)。

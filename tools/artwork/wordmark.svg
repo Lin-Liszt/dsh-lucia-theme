@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="192" viewBox="0 0 768 192">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF0EB"/>
+      <stop offset=".34" stop-color="#E8B4B0"/>
+      <stop offset=".66" stop-color="#D8A5A0"/>
+      <stop offset="1" stop-color="#C94F5C"/>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <text x="322" y="134" text-anchor="middle" fill="url(#g)" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-style="italic" font-weight="700" font-size="141" letter-spacing="2">Lucia</text>
+  </g>
+  <path d="M510 48 C518 74 526 82 552 90 C526 98 518 106 510 132 C502 106 494 98 468 90 C494 82 502 74 510 48Z" fill="#E8B4B0" opacity=".94"/>
+  <path d="M596 118 C600 132 604 136 618 140 C604 144 600 148 596 162 C592 148 588 144 574 140 C588 136 592 132 596 118Z" fill="#C94F5C" opacity=".8"/>
+</svg>

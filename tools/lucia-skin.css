@@ -1,0 +1,1486 @@
+/* ==========================================================================
+   LUCIA · PYROATH  /  誓焰终端
+   深红黑 + 玫瑰金 —— 以《战双帕弥什》露西亚·誓焰为原型。
+   这些规则在单文件主题的样式表末尾加载，用来收敛 Aemeath 源码里的浅粉青配色。
+   ========================================================================== */
+
+html body {
+  --luc-deep: #12070A;
+  --luc-bg: #1A0B10;
+  --luc-surface: #3A1B22;
+  --luc-accent: #C94F5C;
+  --luc-gold: #D8A5A0;
+  --luc-gold-hi: #E8B4B0;
+  --luc-ink: #FFE1E6;
+  --luc-text: #F5E6E8;
+  --luc-muted: #A79599;
+  --luc-border: rgba(216, 165, 160, 0.35);
+  --luc-line: rgba(201, 79, 92, 0.35);
+  --luc-glow: rgba(201, 79, 92, 0.42);
+  color-scheme: dark;
+}
+
+html body,
+html body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: rgba(18, 7, 10, 0) !important;
+  --dsw-alias-bg-layer-1: #2A1219 !important;
+  --dsw-alias-bg-layer-2: #32161E !important;
+  --dsw-alias-bg-layer-3: #3A1B22 !important;
+  --dsw-alias-bg-layer-4: #1A0B10 !important;
+  --dsw-alias-bg-overlay: #1A0B10 !important;
+  --dsw-alias-label-primary: #F5E6E8 !important;
+  --dsw-alias-label-secondary: #D8A5A0 !important;
+  --dsw-alias-label-tertiary: #A79599 !important;
+  --dsw-alias-label-inverse: #FFE1E6 !important;
+  --dsw-alias-border-l1: rgba(216, 165, 160, 0.20) !important;
+  --dsw-alias-border-l2: rgba(216, 165, 160, 0.38) !important;
+  --dsw-alias-brand-primary: #C94F5C !important;
+  --dsw-alias-interactive-bg-hover: rgba(201, 79, 92, 0.18) !important;
+  --dsw-alias-interactive-bg-active: rgba(201, 79, 92, 0.28) !important;
+  --dsw-alias-state-success-primary: #D8A5A0 !important;
+  --dsw-alias-state-warn-primary: #E8B4B0 !important;
+  --dsw-specific-sidebar-fill: #1A0B10 !important;
+  --dsw-specific-menu: #211017 !important;
+  --dsw-specific-input-major: #1A0B10 !important;
+  --dsw-specific-selector: #3A1B22 !important;
+  --dsw-specific-bubble: rgba(58, 27, 34, 0.9) !important;
+}
+
+html body ::selection {
+  background: rgba(201, 79, 92, 0.55) !important;
+  color: #FFE1E6 !important;
+}
+
+/* ---- wallpaper floor ---------------------------------------------------- */
+html body #luc-backdrop {
+  background:
+    radial-gradient(100% 85% at 50% 0%, #3A1B22 0%, #1A0B10 48%, #12070A 100%) !important;
+}
+html body #luc-backdrop video {
+  filter: brightness(0.9) contrast(1.02) saturate(0.95) !important;
+}
+html body #luc-backdrop .luc-veil {
+  background-image:
+    linear-gradient(180deg, rgba(18, 7, 10, 0.02) 0%, rgba(18, 7, 10, 0.14) 46%, rgba(18, 7, 10, 0.72) 100%) !important;
+}
+
+/* ---- custom window frame ------------------------------------------------ */
+html body #luc-frame .luc-frame-top {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body #luc-frame .luc-menu-fake b,
+html body #luc-frame .luc-dial-key {
+  color: #E8B4B0 !important;
+}
+html body #luc-frame .luc-menu-fake b.is-hot {
+  background: rgba(58, 27, 34, 0.92) !important;
+  box-shadow: 0 0 0 1px rgba(216, 165, 160, 0.28) !important;
+}
+
+/* ---- sidebar: deep wine-black and a single rose-gold seam ---------------- */
+html body [data-shell-leading],
+html body .wtg9ga_root {
+  position: relative;
+  background:
+    radial-gradient(85% 26% at 82% 3%, rgba(201, 79, 92, 0.20), rgba(201, 79, 92, 0) 70%),
+    radial-gradient(90% 38% at 18% 100%, rgba(58, 27, 34, 0.72), rgba(58, 27, 34, 0) 74%),
+    linear-gradient(180deg, #1A0B10 0%, #170A0E 58%, #12070A 100%) !important;
+  color: #F5E6E8 !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px 0 0 rgba(216, 165, 160, 0.22) !important;
+  --dsw-alias-label-primary: #F5E6E8 !important;
+  --dsw-alias-label-secondary: #D8A5A0 !important;
+  --dsw-alias-label-tertiary: #A79599 !important;
+  --dsw-alias-label-inverse: #FFE1E6 !important;
+  --dsw-alias-bg-layer-1: #241016 !important;
+  --dsw-alias-bg-layer-2: #32161E !important;
+  --dsw-alias-bg-layer-3: #3A1B22 !important;
+  --dsw-alias-border-l1: rgba(216, 165, 160, 0.22) !important;
+  --dsw-alias-border-l2: rgba(216, 165, 160, 0.40) !important;
+  --dsw-alias-interactive-bg-hover: rgba(201, 79, 92, 0.18) !important;
+  --dsw-alias-interactive-bg-active: rgba(201, 79, 92, 0.30) !important;
+  --dsw-specific-sidebar-fill: #1A0B10 !important;
+}
+html body [data-shell-leading]::after,
+html body .wtg9ga_root::after {
+  box-shadow: inherit !important;
+  border-radius: 0 !important;
+}
+html body .wtg9ga_root::before {
+  display: none !important;
+}
+/* Aemeath's dark-mode sidebar block has (0,2,1) specificity; pin our ink with
+   at least the same weight so the host's session rows stay readable. */
+html body[data-ds-dark-theme] .wtg9ga_root,
+html body[data-ds-dark-theme] [data-shell-leading],
+html body:not([data-ds-dark-theme]) .wtg9ga_root,
+html body:not([data-ds-dark-theme]) [data-shell-leading] {
+  --dsw-alias-label-primary: #F5E6E8 !important;
+  --dsw-alias-label-secondary: #D8A5A0 !important;
+  --dsw-alias-label-tertiary: #A79599 !important;
+  --dsw-alias-label-caption: #A79599 !important;
+  --dsw-alias-label-inverse: #FFE1E6 !important;
+  --dsw-alias-label-primary-inverted: #1A0B10 !important;
+  --dsw-alias-bg-layer-1: #241016 !important;
+  --dsw-alias-bg-layer-2: #32161E !important;
+  --dsw-alias-bg-layer-3: #3A1B22 !important;
+  --dsw-alias-border-l1: rgba(216, 165, 160, 0.22) !important;
+  --dsw-alias-border-l2: rgba(216, 165, 160, 0.40) !important;
+  --dsw-alias-border-l3: rgba(216, 165, 160, 0.24) !important;
+  --dsw-alias-border-l4: rgba(216, 165, 160, 0.18) !important;
+  --dsw-alias-interactive-bg-hover: rgba(201, 79, 92, 0.18) !important;
+  --dsw-alias-interactive-bg-active: rgba(201, 79, 92, 0.30) !important;
+  --dsw-alias-button-elevated-fill: #32161E !important;
+  --dsw-alias-button-floating-hover: #3A1B22 !important;
+  --dsw-specific-sidebar-fill: #1A0B10 !important;
+  color: #F5E6E8 !important;
+}
+html body .wtg9ga_root .wtg9ga_regionArea,
+html body .wtg9ga_root .wtg9ga_regionArea * {
+  font-family: "Microsoft YaHei", "MS YaHei", "PingFang SC", Tahoma, sans-serif !important;
+}
+html body .wtg9ga_root button,
+html body .wtg9ga_root [role="button"] {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+html body .wtg9ga_root .wtg9ga_toggle {
+  color: #D8A5A0 !important;
+}
+html body .wtg9ga_root .wtg9ga_toggle:hover {
+  background: rgba(201, 79, 92, 0.18) !important;
+  color: #FFE1E6 !important;
+}
+html body .wtg9ga_root .wtg9ga_panelTitle {
+  color: #A79599 !important;
+  opacity: 0.95 !important;
+  letter-spacing: 0.08em !important;
+}
+html body .wtg9ga_panelEntry {
+  background: rgba(58, 27, 34, 0.38) !important;
+  border: 1px solid rgba(216, 165, 160, 0.12) !important;
+  color: #F5E6E8 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body .wtg9ga_panelEntry:hover {
+  background: rgba(58, 27, 34, 0.76) !important;
+  border-color: rgba(216, 165, 160, 0.28) !important;
+}
+html body .wtg9ga_panelEntryActive {
+  background: linear-gradient(90deg, rgba(201, 79, 92, 0.32), rgba(58, 27, 34, 0.70)) !important;
+  border-color: rgba(201, 79, 92, 0.48) !important;
+  box-shadow: inset 3px 0 0 #C94F5C, 0 8px 22px -16px rgba(201, 79, 92, 0.65) !important;
+  color: #FFE1E6 !important;
+}
+html body .wtg9ga_panelEntryActive * {
+  color: #FFE1E6 !important;
+}
+
+/* ---- new-session button: 绯焰星标 + rose-gold rim ------------------------ */
+html body .wtg9ga_newSession {
+  position: relative !important;
+  background:
+    linear-gradient(135deg, rgba(58, 27, 34, 0.98) 0%, rgba(35, 15, 21, 0.98) 58%, rgba(26, 11, 16, 0.98) 100%) padding-box,
+    linear-gradient(135deg, rgba(255, 225, 230, 0.92), rgba(216, 165, 160, 0.82) 46%, rgba(201, 79, 92, 0.95)) border-box !important;
+  color: #FFE1E6 !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 225, 230, 0.08), 0 0 22px -14px rgba(201, 79, 92, 0.65) !important;
+  filter: none !important;
+}
+html body .wtg9ga_newSession:hover {
+  background:
+    linear-gradient(135deg, rgba(69, 31, 41, 0.99) 0%, rgba(46, 20, 28, 0.99) 58%, rgba(30, 12, 18, 0.99) 100%) padding-box,
+    linear-gradient(135deg, #FFE1E6, #D8A5A0 46%, #E8B4B0) border-box !important;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 225, 230, 0.12), 0 0 26px -12px rgba(201, 79, 92, 0.7) !important;
+  filter: none !important;
+}
+html body .wtg9ga_newSession * {
+  color: #FFE1E6 !important;
+  text-shadow: none !important;
+}
+html body .wtg9ga_newSessionText {
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+html body .wtg9ga_newSessionContent::before {
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  background: var(--luc-icon) center / contain no-repeat !important;
+  filter: drop-shadow(0 0 5px rgba(232, 180, 176, 0.35)) !important;
+}
+[data-windows-titlebar] .wtg9ga_root.wtg9ga_collapsed .wtg9ga_newSession {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+[data-windows-titlebar] .wtg9ga_root.wtg9ga_collapsed .wtg9ga_newSession:hover {
+  background: rgba(58, 27, 34, 0.75) !important;
+}
+html[data-windows-titlebar]:has([data-sidebar-collapsed]) .wtg9ga_collapsed .wtg9ga_toggle {
+  color: #E8B4B0 !important;
+}
+
+/* ---- sidebar wordmark ---------------------------------------------------- */
+html body .wtg9ga_brandName {
+  width: 224px !important;
+}
+html body .wtg9ga_brandName::after {
+  content: "Lucia" !important;
+  height: 30px !important;
+  font: italic 700 27px/1 "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif !important;
+  letter-spacing: 0.035em !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #F4D0CB !important;
+  -webkit-text-fill-color: #F4D0CB !important;
+  text-shadow: 0 1px 0 rgba(58, 27, 34, 0.85), 0 0 12px rgba(201, 79, 92, 0.38) !important;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(201, 79, 92, 0.35)) !important;
+}
+html body .wtg9ga_brandName::before {
+  content: "GRAY RAVEN" !important;
+  height: 17px !important;
+  padding: 0 7px !important;
+  color: #FFE1E6 !important;
+  background: rgba(58, 27, 34, 0.88) !important;
+  border: 1px solid rgba(216, 165, 160, 0.32) !important;
+  border-radius: 999px !important;
+  font: 10px/1 "LuciaPixel", "SimSun", monospace !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+}
+/* ---- sidebar portrait: feathered into the column, never a boxed-off page -- */
+html body .luc-side-figure {
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 72vh !important;
+  object-fit: cover !important;
+  object-position: 50% 0% !important;
+  z-index: -2 !important;
+  opacity: 0.60 !important;
+  border: 0 !important;
+  background: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+  filter: brightness(0.92) contrast(1.05) sepia(0.30) hue-rotate(-24deg) saturate(1.85) !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.16) 10%, rgba(0, 0, 0, 0.86) 26%, #000 42%, #000 77%, rgba(0, 0, 0, 0.66) 92%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.16) 10%, rgba(0, 0, 0, 0.86) 26%, #000 42%, #000 77%, rgba(0, 0, 0, 0.66) 92%, transparent 100%) !important;
+}
+html body .luc-side-scrim {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(180deg, rgba(26, 11, 16, 0.98) 0%, rgba(26, 11, 16, 0.94) 27%, rgba(26, 11, 16, 0.58) 43%, rgba(26, 11, 16, 0.16) 57%, rgba(26, 11, 16, 0.08) 68%, rgba(26, 11, 16, 0.66) 82%, rgba(18, 7, 10, 0.96) 93%, #12070A 100%),
+    linear-gradient(90deg, rgba(26, 11, 16, 0.66) 0%, rgba(26, 11, 16, 0) 22%, rgba(26, 11, 16, 0) 80%, rgba(26, 11, 16, 0.66) 100%) !important;
+}
+html body .luc-side-deco {
+  z-index: 0 !important;
+  /* Keep the scrim on the portrait (mask + filter); a full-column scrim here
+     would paint over the brand row and the workspace list. */
+  background: none !important;
+}
+html body .luc-side-verse {
+  color: #FFE1E6 !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFE1E6 !important;
+  font: 500 12.5px/1.8 "STKaiti", "KaiTi", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif !important;
+  letter-spacing: 0.035em !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9), 0 0 16px rgba(18, 7, 10, 0.65) !important;
+}
+html body .luc-side-attrib {
+  color: #D8A5A0 !important;
+  background: none !important;
+  -webkit-text-fill-color: #D8A5A0 !important;
+  font: 500 12px/1.8 "STKaiti", "KaiTi", "Microsoft YaHei", serif !important;
+  letter-spacing: 0.08em !important;
+  text-shadow: 0 1px 9px rgba(0, 0, 0, 0.9) !important;
+}
+html body .luc-side-id {
+  color: #A79599 !important;
+  letter-spacing: 0.14em !important;
+}
+html body .luc-side-id .luc-side-lamp {
+  background: radial-gradient(circle at 35% 30%, #FFE1E6, #C94F5C 60%, #7C2332) !important;
+  box-shadow: 0 0 7px rgba(201, 79, 92, 0.85) !important;
+}
+html body .luc-side-deco::after {
+  background: repeating-linear-gradient(90deg, rgba(216, 165, 160, 0.42) 0 2px, rgba(0, 0, 0, 0) 2px 6px) !important;
+}
+html body .luc-wall-btn {
+  background: rgba(58, 27, 34, 0.74) !important;
+  color: #E8B4B0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.38) !important;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+  backdrop-filter: blur(8px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
+}
+html body .luc-wall-btn:hover {
+  background: rgba(77, 34, 45, 0.92) !important;
+  border-color: rgba(232, 180, 176, 0.68) !important;
+  color: #FFE1E6 !important;
+}
+
+/* ---- conversation header / right-side rail ------------------------------- */
+html body .an3WzG_header {
+  background: linear-gradient(90deg, rgba(26, 11, 16, 0.96) 0%, rgba(26, 11, 16, 0.86) 55%, rgba(26, 11, 16, 0.68) 100%) !important;
+  border-bottom: 1px solid rgba(216, 165, 160, 0.20) !important;
+  box-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 225, 230, 0.05) !important;
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+}
+html body .an3WzG_crumb,
+html body .an3WzG_crumbCurrent,
+html body .an3WzG_crumbSep,
+html body .an3WzG_tab,
+html body .an3WzG_tabActive {
+  color: #F5E6E8 !important;
+}
+html body button.an3WzG_crumb:hover,
+html body .an3WzG_headerActions button:hover,
+html body .an3WzG_headerUtilities button:hover,
+html body .an3WzG_headerCorner button:hover {
+  background: rgba(58, 27, 34, 0.78) !important;
+}
+html body .an3WzG_headerActions button,
+html body .an3WzG_headerUtilities button,
+html body .an3WzG_headerCorner button,
+html body .an3WzG_header svg {
+  color: #E8B4B0 !important;
+}
+html body .an3WzG_headerActions .dscfja_label {
+  background: rgba(58, 27, 34, 0.92) !important;
+  color: #FFE1E6 !important;
+  border: 1px solid rgba(216, 165, 160, 0.30) !important;
+  box-shadow: none !important;
+}
+html body .an3WzG_headerActions .dscfja_label svg,
+html body .an3WzG_headerActions .dscfja_icon {
+  color: #E8B4B0 !important;
+  fill: currentColor !important;
+}
+html body .an3WzG_tabActive::after {
+  background: #C94F5C !important;
+}
+html[data-windows-titlebar] .mP3x-q_frame,
+html[data-windows-titlebar] .mP3x-q_frame::before {
+  background: transparent !important;
+}
+html body [data-sidebar-right-guide-entry] {
+  background: rgba(26, 11, 16, 0.92) !important;
+  border-color: rgba(216, 165, 160, 0.20) !important;
+  color: #F5E6E8 !important;
+}
+html body [data-sidebar-right-guide-entry]:hover,
+html body [data-sidebar-right-guide-entry][aria-expanded="true"] {
+  background: #3A1B22 !important;
+}
+
+/* ---- empty state: the commander's promise under the rose-gold ring -------- */
+html body .WOwLGG_fishHitbox {
+  display: block !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(216, 165, 160, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(58, 27, 34, 0.72), 0 12px 28px -14px rgba(0, 0, 0, 0.85) !important;
+  background-size: cover !important;
+  background-position: center 28% !important;
+  overflow: hidden !important;
+}
+html body .WOwLGG_titleGroup > span:first-child::after {
+  content: "我会记得你，直到红莲熄灭的那一天" !important;
+  font-family: "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", "Microsoft YaHei", serif !important;
+  font-weight: 600 !important;
+  font-size: 24px !important;
+  line-height: 36px !important;
+  letter-spacing: 0.04em !important;
+  color: #FFE1E6 !important;
+  -webkit-text-fill-color: #FFE1E6 !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.86), 0 0 24px rgba(201, 79, 92, 0.38) !important;
+  animation: none !important;
+}
+html body .WOwLGG_fishHitbox:hover {
+  animation: none !important;
+  box-shadow: 0 0 0 3px rgba(58, 27, 34, 0.72), 0 0 22px -4px rgba(201, 79, 92, 0.7) !important;
+}
+html body .WOwLGG_previewBadge {
+  background: rgba(58, 27, 34, 0.84) !important;
+  color: #D8A5A0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.32) !important;
+  box-shadow: none !important;
+}
+
+/* ---- menus & popovers ---------------------------------------------------- */
+html body [role="menu"],
+html body [role="listbox"] {
+  color: #F5E6E8 !important;
+  background-color: #211017 !important;
+  border-color: rgba(216, 165, 160, 0.25) !important;
+  color-scheme: dark !important;
+}
+html body [role="menu"] [role="menuitem"],
+html body [role="menu"] [role="menuitem"] *,
+html body [role="menu"] [role="option"],
+html body [role="menu"] [role="option"] *,
+html body [role="menu"] [role="menuitemradio"],
+html body [role="menu"] [role="menuitemradio"] *,
+html body [role="menu"] [role="menuitemcheckbox"],
+html body [role="menu"] [role="menuitemcheckbox"] * {
+  color: #F5E6E8 !important;
+}
+html body [role="menu"] svg,
+html body [role="listbox"] svg {
+  fill: currentColor !important;
+  color: #E8B4B0 !important;
+}
+
+/* ---- message bubbles: wine glass with a rose-gold rim -------------------- */
+html body [data-message-bubble] {
+  color: #FFE1E6 !important;
+  animation: luc-bub-in 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) both !important;
+}
+@keyframes luc-bub-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+html body [data-message-bubble]::before,
+html body[data-ds-dark-theme] [data-message-bubble]::before {
+  background: linear-gradient(140deg, #E8B4B0 0%, #C94F5C 46%, #6D2433 100%) !important;
+  filter: drop-shadow(0 0 7px rgba(201, 79, 92, 0.5)) drop-shadow(0 0 15px rgba(201, 79, 92, 0.20)) !important;
+}
+html body [data-message-bubble]::after,
+html body[data-ds-dark-theme] [data-message-bubble]::after {
+  color: rgba(245, 230, 232, 0.36) !important;
+  background:
+    linear-gradient(165deg, rgba(58, 27, 34, 0.975), rgba(42, 19, 26, 0.965) 55%, rgba(26, 11, 16, 0.98)) !important;
+}
+html body[data-ds-dark-theme] [data-message-bubble]::after {
+  color: rgba(245, 230, 232, 0.36) !important;
+}
+
+/* ---- composer / bottom bar ------------------------------------------------ */
+/* Only the conversation pages carry the three dock cards.  The new-session hero
+   has just the composer; giving its wrapper the bottom band makes a heavy black
+   rectangle under the input, so tie the band to the actual Lucia dock. */
+html body :has(> [data-composer-dock] .luc-dock) {
+  background: linear-gradient(180deg, rgba(18, 7, 10, 0) 0%, rgba(18, 7, 10, 0.64) 28%, #12070A 76%) !important;
+  border-radius: 0 !important;
+}
+html body [data-composer-dock] {
+  background: transparent !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+),
+html body[data-luc-glass] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) {
+  background: #3A1B22 !important;
+  color: #FFE1E6 !important;
+  caret-color: #E8B4B0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 18px 42px -24px rgba(0, 0, 0, 0.92),
+    0 0 26px -18px rgba(201, 79, 92, 0.55),
+    inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+  backdrop-filter: blur(16px) saturate(120%) !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+):focus-within {
+  border-color: rgba(216, 165, 160, 0.60) !important;
+  box-shadow:
+    0 20px 44px -24px rgba(0, 0, 0, 0.95),
+    0 0 30px -14px rgba(201, 79, 92, 0.68),
+    inset 0 1px 0 rgba(255, 225, 230, 0.10) !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [contenteditable="true"],
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) textarea,
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) input {
+  color: #FFE1E6 !important;
+  -webkit-text-fill-color: #FFE1E6 !important;
+  caret-color: #E8B4B0 !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [class*="_placeholder"],
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [contenteditable="true"]:empty::before,
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) textarea::placeholder {
+  color: rgba(255, 225, 230, 0.58) !important;
+  -webkit-text-fill-color: rgba(255, 225, 230, 0.58) !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button {
+  background: rgba(58, 27, 34, 0.72) !important;
+  color: #E8B4B0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.28) !important;
+  box-shadow: none !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button:hover {
+  background: rgba(201, 79, 92, 0.20) !important;
+  border-color: rgba(216, 165, 160, 0.55) !important;
+  color: #FFE1E6 !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[class*="_primary"],
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[type="submit"] {
+  background: linear-gradient(135deg, #D26470 0%, #C94F5C 45%, #8E2D3B 100%) !important;
+  color: #FFE1E6 !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px -10px rgba(201, 79, 92, 0.65) !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) svg {
+  color: #E8B4B0 !important;
+  fill: currentColor !important;
+}
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[class*="_primary"] svg,
+html body :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[type="submit"] svg {
+  color: #FFE1E6 !important;
+}
+
+/* ---- dock cards ----------------------------------------------------------- */
+html body .luc-pan,
+html body .luc-win,
+html body[data-luc-glass] .luc-pan,
+html body[data-luc-glass] .luc-win {
+  background: linear-gradient(150deg, rgba(58, 27, 34, 0.975) 0%, rgba(43, 19, 27, 0.965) 55%, rgba(26, 11, 16, 0.975) 100%) !important;
+  color: #FFE1E6 !important;
+  border: 1px solid rgba(216, 165, 160, 0.35) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 18px 42px -24px rgba(0, 0, 0, 0.92),
+    0 0 26px -18px rgba(201, 79, 92, 0.42),
+    inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  overflow: hidden !important;
+}
+html body .luc-pan::after,
+html body .luc-win::after {
+  display: none !important;
+}
+html body[data-luc-glass="liquid"] .luc-pan,
+html body[data-luc-glass="liquid"] .luc-win {
+  background: linear-gradient(155deg, rgba(50, 23, 30, 0.90) 0%, rgba(34, 14, 21, 0.82) 52%, rgba(26, 11, 16, 0.78) 100%) !important;
+  border: 1px solid rgba(216, 165, 160, 0.55) !important;
+  border-radius: 20px !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  box-shadow:
+    0 22px 50px -26px rgba(0, 0, 0, 0.92),
+    inset 0 1px 1px rgba(255, 225, 230, 0.50),
+    inset 0 -2px 10px rgba(201, 79, 92, 0.24),
+    0 0 28px -16px rgba(232, 180, 176, 0.36) !important;
+}
+html body .luc-pan-bar,
+html body .luc-bar {
+  background: linear-gradient(90deg, rgba(58, 27, 34, 0.92) 0%, rgba(43, 19, 27, 0.92) 52%, rgba(26, 11, 16, 0.94) 100%) !important;
+  border-bottom: 1px solid rgba(201, 79, 92, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 225, 230, 0.08) !important;
+  color: #FFE1E6 !important;
+}
+html body[data-luc-glass="liquid"] .luc-pan-bar,
+html body[data-luc-glass="liquid"] .luc-bar {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-title,
+html body .luc-bar .luc-title,
+html body[data-luc-glass="liquid"] .luc-title {
+  color: #FFE1E6 !important;
+  text-shadow: none !important;
+  letter-spacing: 0.05em !important;
+}
+html body .luc-pan-bar .luc-btns span,
+html body .luc-bar .luc-btns span {
+  background: rgba(58, 27, 34, 0.55) !important;
+  color: rgba(255, 225, 230, 0.72) !important;
+  border-color: rgba(216, 165, 160, 0.22) !important;
+  box-shadow: none !important;
+}
+html body .luc-pan-dot {
+  background: linear-gradient(135deg, #FFE1E6 0%, #E8B4B0 42%, #C94F5C 100%) !important;
+  box-shadow: 0 0 8px rgba(201, 79, 92, 0.6) !important;
+}
+html body .luc-well {
+  background: #1A0B10 !important;
+  border: 2px solid rgba(216, 165, 160, 0.60) !important;
+  clip-path: circle(50% at 50% 50%) !important;
+  box-shadow: 0 0 0 3px rgba(58, 27, 34, 0.65), 0 8px 22px -10px rgba(0, 0, 0, 0.9), 0 0 18px -10px rgba(201, 79, 92, 0.55) !important;
+}
+html body .luc-well .luc-shot {
+  filter: saturate(0.92) contrast(1.04) sepia(0.10) !important;
+}
+html body .luc-well:focus-visible {
+  outline: 2px solid #E8B4B0 !important;
+  outline-offset: 2px !important;
+}
+html body .luc-name {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", "Microsoft YaHei", serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  background-image: linear-gradient(95deg, #FFE1E6 0%, #F5E6E8 34%, #E8B4B0 68%, #D8A5A0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+html body .luc-id {
+  color: #FFE1E6 !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.025em !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35) !important;
+}
+html body .luc-slogan {
+  color: #A79599 !important;
+  font: 400 9.5px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif !important;
+  letter-spacing: 0.09em !important;
+  text-shadow: none !important;
+}
+html body .luc-stats {
+  color: #A79599 !important;
+}
+html body .luc-stats b,
+html body .luc-pct {
+  color: #E8B4B0 !important;
+}
+html body .luc-sep {
+  color: rgba(167, 149, 153, 0.55) !important;
+}
+html body .luc-ctx {
+  color: #A79599 !important;
+}
+html body .luc-track {
+  background: rgba(26, 11, 16, 0.88) !important;
+  border: 1px solid rgba(216, 165, 160, 0.18) !important;
+  box-shadow: none !important;
+}
+html body .luc-track i.on {
+  background: linear-gradient(90deg, #C94F5C 0%, #D8A5A0 60%, #E8B4B0 100%) !important;
+  box-shadow: 0 0 8px rgba(201, 79, 92, 0.55) !important;
+}
+/* The live context meter is one continuous bar (not the legacy segmented `.on` cells):
+   give it exactly the weather/day line's rose-gold fill and glow. */
+html body .luc-ctx .luc-track > i {
+  background: linear-gradient(90deg, #C94F5C 0%, #D8A5A0 60%, #E8B4B0 100%) !important;
+  box-shadow: 0 0 8px rgba(201, 79, 92, 0.55) !important;
+}
+html body .luc-dial {
+  margin-top: 4px !important;
+  padding: 4px 13px !important;
+  color: #FFE1E6 !important;
+  background: rgba(58, 27, 34, 0.80) !important;
+  border: 1px solid rgba(216, 165, 160, 0.44) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+  font: 600 11.5px/1.35 "Microsoft YaHei", Tahoma, sans-serif !important;
+  letter-spacing: 0.08em !important;
+}
+html body .luc-dial:hover {
+  background: rgba(201, 79, 92, 0.22) !important;
+  border-color: rgba(232, 180, 176, 0.68) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-dial:active {
+  transform: translateY(1px) !important;
+  border-color: rgba(232, 180, 176, 0.68) !important;
+  box-shadow: none !important;
+}
+html body .luc-dial.is-on {
+  color: #FFE1E6 !important;
+  background: linear-gradient(135deg, #C94F5C 0%, #8E2D3B 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px -10px rgba(201, 79, 92, 0.8) !important;
+}
+html body .luc-dial:focus-visible {
+  outline: 2px solid #E8B4B0 !important;
+  outline-offset: 2px !important;
+}
+html body .luc-led {
+  background: linear-gradient(135deg, #E8B4B0 0%, #D8A5A0 55%, #C94F5C 100%) !important;
+  box-shadow: 0 0 8px rgba(232, 180, 176, 0.55) !important;
+}
+html body .luc-led.is-busy {
+  background: linear-gradient(135deg, #FFE1E6 0%, #C94F5C 60%, #8E2D3B 100%) !important;
+  box-shadow: 0 0 8px rgba(201, 79, 92, 0.65) !important;
+}
+html body .luc-led.is-offline {
+  background: linear-gradient(135deg, #8B6B72, #52303A) !important;
+  box-shadow: none !important;
+}
+
+/* ---- calendar + weather card ---------------------------------------------- */
+html body .luc-clock {
+  background: linear-gradient(125deg, #FFE1E6 0%, #E8B4B0 48%, #D8A5A0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55)) !important;
+}
+html body .luc-clock-date {
+  color: #A79599 !important;
+}
+html body .luc-daybar {
+  background: rgba(26, 11, 16, 0.8) !important;
+  border: 1px solid rgba(216, 165, 160, 0.20) !important;
+}
+html body .luc-daybar i {
+  background: linear-gradient(90deg, #C94F5C 0%, #D8A5A0 60%, #E8B4B0 100%) !important;
+  box-shadow: 0 0 8px rgba(201, 79, 92, 0.55) !important;
+}
+html body .luc-cal-head,
+html body .luc-cal-day {
+  color: #FFE1E6 !important;
+}
+html body .luc-cal-meta b {
+  color: #F5E6E8 !important;
+}
+html body .luc-cal-meta i {
+  color: #A79599 !important;
+}
+html body .luc-cal-grid b {
+  color: #A79599 !important;
+}
+html body .luc-cal-grid i {
+  color: #F5E6E8 !important;
+}
+html body .luc-cal-grid i.out {
+  color: #6F505A !important;
+}
+html body .luc-cal-grid i.now {
+  background: #C94F5C !important;
+  color: #FFE1E6 !important;
+  box-shadow: 0 0 0 1px rgba(255, 225, 230, 0.28) inset !important;
+}
+html body .luc-cal-scroll::-webkit-scrollbar-track {
+  background: #241016 !important;
+  border-left: 1px solid rgba(216, 165, 160, 0.15) !important;
+}
+html body .luc-cal-scroll::-webkit-scrollbar-thumb {
+  background: #5A2834 !important;
+  border: 1px solid rgba(216, 165, 160, 0.15) !important;
+}
+html body .luc-wx {
+  border-top: 1px solid rgba(216, 165, 160, 0.20) !important;
+}
+html body .luc-wx-ico {
+  color: #E8B4B0 !important;
+}
+html body .luc-wx-temp {
+  color: #FFE1E6 !important;
+}
+html body .luc-wx-txt b {
+  color: #FFE1E6 !important;
+}
+html body .luc-wx-txt i {
+  color: #A79599 !important;
+}
+
+/* ---- right quote card: 誓言 ------------------------------------------------- */
+html body .luc-quote p {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "STKaiti", "KaiTi", "SimSun", serif !important;
+  font-size: 15.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.85 !important;
+  letter-spacing: 0.035em !important;
+  color: #FFE1E6 !important;
+  -webkit-text-fill-color: #FFE1E6 !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35) !important;
+}
+html body .luc-quote-by {
+  color: #D8A5A0 !important;
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", serif !important;
+  letter-spacing: 0.10em !important;
+}
+html body .luc-quote-dots i {
+  background: rgba(216, 165, 160, 0.25) !important;
+}
+html body .luc-quote-dots i.on {
+  background: #E8B4B0 !important;
+  box-shadow: 0 0 6px rgba(232, 180, 176, 0.65) !important;
+}
+html body .luc-quote-pan .luc-pan-bar {
+  color: #FFE1E6 !important;
+}
+html body .luc-bal {
+  color: #FFE1E6 !important;
+  background: rgba(58, 27, 34, 0.82) !important;
+  border: 1px solid rgba(216, 165, 160, 0.28) !important;
+  box-shadow: none !important;
+}
+html body .luc-bal[data-ok="0"] {
+  color: #A79599 !important;
+  background: rgba(58, 27, 34, 0.5) !important;
+}
+
+/* ---- wallpaper / avatar manager ------------------------------------------- */
+html body .luc-lib-mask {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(18, 7, 10, 0.68) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+}
+html body .luc-lib-panel {
+  width: min(440px, 92vw) !important;
+  max-height: 74vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  background: linear-gradient(165deg, #2A1219 0%, #1A0B10 60%, #15090D 100%) !important;
+  color: #FFE1E6 !important;
+  border: 1px solid rgba(216, 165, 160, 0.38) !important;
+  box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.96), 0 0 40px -20px rgba(201, 79, 92, 0.5) !important;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif !important;
+}
+html body .luc-lib-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 16px !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #3A1B22 0%, #2A1118 55%, #1A0B10 100%) !important;
+  border-bottom: 1px solid rgba(201, 79, 92, 0.35) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-title {
+  font-size: 14px !important;
+  color: #FFE1E6 !important;
+  font-family: "Source Han Serif SC", "Noto Serif SC", "SimSun", serif !important;
+  letter-spacing: 0.10em !important;
+}
+html body .luc-lib-close {
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  background: rgba(58, 27, 34, 0.8) !important;
+  color: #E8B4B0 !important;
+}
+html body .luc-lib-close:hover {
+  background: #C94F5C !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-tab {
+  border: 0 !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  color: #A79599 !important;
+}
+html body .luc-lib-tab:hover {
+  background: rgba(58, 27, 34, 0.65) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-tab.is-on {
+  background: linear-gradient(135deg, #C94F5C, #8E2D3B) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  background: rgba(58, 27, 34, 0.62) !important;
+  border: 1px solid rgba(216, 165, 160, 0.20) !important;
+  box-shadow: none !important;
+  color: #F5E6E8 !important;
+}
+html body .luc-lib-name {
+  flex: 1 1 auto !important;
+  font-size: 12px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: #F5E6E8 !important;
+}
+html body .luc-lib-thumb {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  box-shadow: 0 0 0 2px rgba(216, 165, 160, 0.55) !important;
+}
+html body .luc-lib-tag {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+  background: linear-gradient(135deg, #3A1B22 0%, #6A2534 60%, #C94F5C 100%) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-del {
+  border: 0 !important;
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  background: rgba(201, 79, 92, 0.16) !important;
+  color: #E8B4B0 !important;
+}
+html body .luc-lib-del:hover {
+  background: #C94F5C !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-lib-add {
+  width: 100% !important;
+  padding: 8px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  background: rgba(58, 27, 34, 0.54) !important;
+  border: 1px dashed rgba(216, 165, 160, 0.48) !important;
+  color: #E8B4B0 !important;
+}
+html body .luc-lib-add:hover {
+  background: rgba(201, 79, 92, 0.20) !important;
+  border-color: #D8A5A0 !important;
+}
+html body .luc-lib-empty {
+  padding: 20px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  color: #A79599 !important;
+}
+html body .luc-lib-tabs {
+  display: flex !important;
+  gap: 6px !important;
+  padding: 10px 14px 0 !important;
+}
+html body .luc-lib-body {
+  padding: 10px 14px !important;
+  overflow: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+}
+html body .luc-lib-foot {
+  padding: 10px 14px 14px !important;
+}
+
+/* ---- settings dialog + this theme's section ------------------------------- */
+html body .luc-panel-skin,
+html body[data-ds-dark-theme] .luc-panel-skin {
+  background: linear-gradient(165deg, #2E121A 0%, #1A0B10 56%, #12070A 100%) !important;
+  color: #F5E6E8 !important;
+  border: 1px solid rgba(216, 165, 160, 0.38) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.95), 0 0 40px -24px rgba(201, 79, 92, 0.5) !important;
+  overflow: hidden !important;
+  --dsw-alias-bg-base: #1A0B10 !important;
+  --dsw-alias-bg-layer-1: #241016 !important;
+  --dsw-alias-bg-layer-2: #2F151D !important;
+  --dsw-alias-bg-layer-3: #3A1B22 !important;
+  --dsw-alias-bg-layer-4: #1A0B10 !important;
+  --dsw-alias-label-primary: #F5E6E8 !important;
+  --dsw-alias-label-secondary: #D8A5A0 !important;
+  --dsw-alias-label-tertiary: #A79599 !important;
+  --dsw-alias-border-l1: rgba(216, 165, 160, 0.22) !important;
+  --dsw-alias-border-l2: rgba(216, 165, 160, 0.40) !important;
+  --dsw-alias-brand-primary: #C94F5C !important;
+  --dsw-radius-sm: 8px !important;
+  --dsw-radius-md: 10px !important;
+  --dsw-radius-lg: 15px !important;
+}
+html body .luc-panel-skin * {
+  color-scheme: dark !important;
+}
+html body .luc-panel-skin .AnXs9G_header,
+html body .luc-panel-skin .AnXs9G_nav,
+html body .luc-panel-skin .AnXs9G_options,
+html body .luc-panel-skin .AnXs9G_panel {
+  background: transparent !important;
+  color: #F5E6E8 !important;
+}
+html body .luc-panel-skin .AnXs9G_header {
+  background: linear-gradient(90deg, #3A1B22 0%, #281018 55%, #1A0B10 100%) !important;
+  color: #FFE1E6 !important;
+  border-bottom: 1px solid rgba(201, 79, 92, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 225, 230, 0.07) !important;
+}
+html body .luc-panel-skin .AnXs9G_close {
+  color: #E8B4B0 !important;
+  background: rgba(58, 27, 34, 0.58) !important;
+  border-radius: 8px !important;
+}
+html body .luc-panel-skin .AnXs9G_close:hover {
+  background: #C94F5C !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-panel-skin .AnXs9G_header button {
+  background: rgba(58, 27, 34, 0.78) !important;
+  color: #E8B4B0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.35) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .luc-panel-skin .AnXs9G_header button:hover {
+  background: rgba(201, 79, 92, 0.24) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-panel-skin {
+  scrollbar-color: #5A2834 #1A0B10 !important;
+  scrollbar-width: thin;
+}
+html body .luc-panel-skin *::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+html body .luc-panel-skin *::-webkit-scrollbar-track {
+  background: #1A0B10 !important;
+}
+html body .luc-panel-skin *::-webkit-scrollbar-thumb {
+  background: #5A2834 !important;
+  border: 2px solid #1A0B10 !important;
+  border-radius: 999px !important;
+}
+html body .luc-panel-skin .AnXs9G_nav {
+  border-right: 1px solid rgba(216, 165, 160, 0.16) !important;
+}
+html body .luc-panel-skin .AnXs9G_navCell {
+  background: transparent !important;
+  color: #C7B2B6 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  margin: 2px 6px !important;
+}
+html body .luc-panel-skin .AnXs9G_navCell:hover {
+  background: rgba(201, 79, 92, 0.20) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-panel-skin .AnXs9G_navCell.AnXs9G_active {
+  background: linear-gradient(90deg, rgba(201, 79, 92, 0.66), rgba(142, 45, 59, 0.46)) !important;
+  color: #FFE1E6 !important;
+  box-shadow: inset 3px 0 0 #E8B4B0, 0 6px 18px -12px rgba(201, 79, 92, 0.8) !important;
+}
+html body .luc-panel-skin .AnXs9G_navIcon,
+html body .luc-panel-skin .AnXs9G_navTitle {
+  color: inherit !important;
+}
+html body .luc-panel-skin .AnXs9G_options [class*="_card"],
+html body .luc-panel-skin .AnXs9G_options > div {
+  background: linear-gradient(160deg, rgba(58, 27, 34, 0.86), rgba(32, 14, 20, 0.86)) !important;
+  border: 1px solid rgba(216, 165, 160, 0.20) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.95) !important;
+  color: #F5E6E8 !important;
+}
+html body .luc-panel-skin .AnXs9G_options [class*="_card"] * {
+  color: inherit !important;
+}
+html body .luc-panel-skin .AnXs9G_options [class*="_primary"],
+html body .luc-panel-skin .AnXs9G_options button[class*="_primary"] {
+  background: linear-gradient(135deg, #C94F5C, #8E2D3B) !important;
+  color: #FFE1E6 !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+}
+html body .luc-panel-skin .AnXs9G_options button:not([class*="_primary"]) {
+  background: rgba(58, 27, 34, 0.74) !important;
+  color: #E8B4B0 !important;
+  border: 1px solid rgba(216, 165, 160, 0.32) !important;
+  border-radius: 9px !important;
+}
+html body .luc-panel-skin .AnXs9G_options button:not([class*="_primary"]):hover {
+  background: rgba(201, 79, 92, 0.24) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-panel-skin input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+html body .luc-panel-skin textarea {
+  background: #1A0B10 !important;
+  color: #FFE1E6 !important;
+  border: 1px solid rgba(216, 165, 160, 0.36) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .luc-panel-skin input::placeholder,
+html body .luc-panel-skin textarea::placeholder {
+  color: #A79599 !important;
+}
+html body .luc-panel-skin [class*="_switch_"] [class*="_thumb_"] {
+  background: #E8B4B0 !important;
+}
+html body .luc-panel-skin .AnXs9G_options [class*="_divider"],
+html body .luc-panel-skin .AnXs9G_options hr {
+  background: rgba(216, 165, 160, 0.16) !important;
+  border-color: rgba(216, 165, 160, 0.16) !important;
+}
+html body .luc-set-sub,
+html body .luc-set-hint {
+  color: #A79599 !important;
+}
+html body .luc-set-row {
+  border-top: 1px solid rgba(216, 165, 160, 0.16) !important;
+}
+html body .luc-set-note {
+  background: rgba(201, 79, 92, 0.12) !important;
+  border: 1px solid rgba(201, 79, 92, 0.36) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-set-btn,
+html body .luc-set-seg-btn {
+  color: #E8B4B0 !important;
+  background: rgba(58, 27, 34, 0.74) !important;
+  border: 1px solid rgba(216, 165, 160, 0.36) !important;
+  border-radius: 8px !important;
+}
+html body .luc-set-btn:hover,
+html body .luc-set-seg-btn:hover {
+  background: rgba(201, 79, 92, 0.22) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-set-seg-btn.is-on {
+  color: #FFE1E6 !important;
+  background: linear-gradient(135deg, #C94F5C, #8E2D3B) !important;
+  border-color: transparent !important;
+}
+html body .luc-set-input {
+  color: #FFE1E6 !important;
+  background: #1A0B10 !important;
+  border: 1px solid rgba(216, 165, 160, 0.36) !important;
+  border-radius: 7px !important;
+}
+html body .luc-set-input:focus {
+  border-color: #E8B4B0 !important;
+  box-shadow: 0 0 0 2px rgba(201, 79, 92, 0.22) !important;
+}
+html body .luc-set-check {
+  color: #D8A5A0 !important;
+}
+html body .luc-set-check input {
+  accent-color: #C94F5C !important;
+}
+html body .luc-set text a {
+  color: #E8B4B0 !important;
+}
+
+/* ---- ACP (billion-context) panel ------------------------------------------ */
+html body .luc-acp {
+  background: linear-gradient(160deg, rgba(58, 27, 34, 0.86), rgba(26, 11, 16, 0.88)) !important;
+  border: 1px solid rgba(216, 165, 160, 0.26) !important;
+  color: #F5E6E8 !important;
+  box-shadow: none !important;
+}
+html body .luc-acp-tag {
+  background: rgba(201, 79, 92, 0.20) !important;
+  border-color: rgba(201, 79, 92, 0.45) !important;
+  color: #E8B4B0 !important;
+}
+html body .luc-acp-sub,
+html body .luc-acp-note,
+html body .luc-acp-val {
+  color: #A79599 !important;
+}
+html body .luc-acp-label,
+html body .luc-acp-check,
+html body .luc-acp-title {
+  color: #F5E6E8 !important;
+}
+html body .luc-acp-row {
+  border-top-color: rgba(216, 165, 160, 0.18) !important;
+}
+html body .luc-acp input[type="number"] {
+  background: #1A0B10 !important;
+  border-color: rgba(216, 165, 160, 0.36) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-acp input[type="range"],
+html body .luc-acp input[type="checkbox"] {
+  accent-color: #C94F5C !important;
+}
+html body .luc-acp-btn {
+  background: rgba(58, 27, 34, 0.74) !important;
+  border-color: rgba(216, 165, 160, 0.38) !important;
+  color: #E8B4B0 !important;
+}
+html body .luc-acp-btn:hover {
+  background: rgba(201, 79, 92, 0.22) !important;
+  color: #FFE1E6 !important;
+}
+html body .luc-acp-btn.is-primary {
+  background: linear-gradient(135deg, #C94F5C, #8E2D3B) !important;
+  color: #FFE1E6 !important;
+  border-color: transparent !important;
+}
+
+/* ---- boot splash: wine veil, rose-gold wordmark --------------------------- */
+html body #luc-splash {
+  background: #12070A !important;
+}
+html body #luc-splash .luc-splash-media {
+  object-position: 48% 42% !important;
+  filter: brightness(0.92) contrast(1.04) saturate(0.96) !important;
+}
+html body #luc-splash .luc-splash-veil {
+  background:
+    linear-gradient(90deg, rgba(18, 7, 10, 0.86) 0%, rgba(18, 7, 10, 0.46) 34%, rgba(18, 7, 10, 0.02) 66%),
+    linear-gradient(0deg, rgba(18, 7, 10, 0.82) 0%, rgba(18, 7, 10, 0.16) 42%, rgba(18, 7, 10, 0) 68%) !important;
+}
+html body #luc-splash .luc-splash-copy {
+  color: #FFE1E6 !important;
+  text-shadow: 0 2px 18px rgba(18, 7, 10, 0.78), 0 0 24px rgba(201, 79, 92, 0.30) !important;
+}
+html body #luc-splash .luc-splash-copy .k {
+  color: #D8A5A0 !important;
+}
+html body #luc-splash .luc-splash-copy b span {
+  background: linear-gradient(140deg, #FFF1EB 0%, #E8B4B0 48%, #D8A5A0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html body #luc-splash .luc-splash-copy i {
+  color: #E8B4B0 !important;
+}
+html body #luc-splash .luc-splash-copy em {
+  color: #FFE1E6 !important;
+}
+html body #luc-splash .luc-splash-petals i {
+  background: linear-gradient(160deg, #FFE1E6, #C94F5C) !important;
+  box-shadow: 0 0 10px rgba(232, 180, 176, 0.40) !important;
+}
+html body #luc-splash .luc-splash-bloom {
+  background: radial-gradient(60% 52% at 56% 46%, rgba(255, 225, 230, 0.26), rgba(201, 79, 92, 0.12) 42%, rgba(18, 7, 10, 0) 76%) !important;
+}
+
+/* ---- liquid-glass composer (the clear Aemeath material, light Lucia ink) ---- */
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [contenteditable="true"],
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) textarea,
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) input {
+  color: #FFE1E6 !important;
+  -webkit-text-fill-color: #FFE1E6 !important;
+}
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [class*="_placeholder"],
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) [contenteditable="true"]:empty::before,
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) textarea::placeholder {
+  color: rgba(255, 225, 230, 0.72) !important;
+  -webkit-text-fill-color: rgba(255, 225, 230, 0.72) !important;
+}
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button svg {
+  color: inherit !important;
+}
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[class*="_primary"] svg,
+html body[data-luc-glass="liquid"] :is(
+  [data-composer-card],
+  [data-composer-seat] [class*="_card"],
+  [data-conversation-region="composer"] [class*="_card"]
+) button[type="submit"] svg {
+  color: #FFE1E6 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body [data-message-bubble] { animation: none !important; }
+}
+
+/* ---- liquid-glass mode: complete the Aemeath look on the whole dock ---------- */
+/* Same clear material, displacement and specular rim as Aemeath 1.9.16. */
+html body[data-luc-glass="liquid"] .luc-pan,
+html body[data-luc-glass="liquid"] .luc-win {
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 42%, rgba(190,230,255,.08) 100%) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  border-radius: 22px !important;
+  -webkit-backdrop-filter: url(#luc-liquid) blur(0.9px) saturate(165%) !important;
+  backdrop-filter: url(#luc-liquid) blur(0.9px) saturate(165%) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.9),
+    inset 0 -2px 8px rgba(120,160,220,.35),
+    inset 3px 0 8px rgba(255,255,255,.3),
+    inset -3px 0 8px rgba(143,220,240,.3),
+    0 18px 46px -22px rgba(10,20,40,.6),
+    0 0 32px -14px rgba(255,255,255,.85) !important;
+}
+html body[data-luc-glass="liquid"] .luc-title {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(8,16,36,.55) !important;
+}
+html body[data-luc-glass="liquid"] .luc-pan-bar .luc-btns span,
+html body[data-luc-glass="liquid"] .luc-bar .luc-btns span {
+  background: rgba(255,255,255,.22) !important;
+  border-color: rgba(255,255,255,.5) !important;
+  color: rgba(255,255,255,.8) !important;
+}
+/* Let the wallpaper show through the bottom band as well, not just inside the three cards. */
+html body[data-luc-glass="liquid"] :has(> [data-composer-dock]) {
+  background: transparent !important;
+}
+
+/* The conversation header: real liquid glass (the same SVG refraction as the dock) in both modes. */
+html body .an3WzG_header {
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 42%, rgba(190,230,255,.08) 100%) !important;
+  -webkit-backdrop-filter: url(#luc-liquid) blur(0.9px) saturate(165%) !important;
+  backdrop-filter: url(#luc-liquid) blur(0.9px) saturate(165%) !important;
+  border-bottom: 1px solid rgba(255,255,255,.62) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.9),
+    inset 0 -2px 8px rgba(120,160,220,.35),
+    inset 3px 0 8px rgba(255,255,255,.3),
+    inset -3px 0 8px rgba(143,220,240,.3),
+    0 18px 46px -22px rgba(10,20,40,.6),
+    0 0 32px -14px rgba(255,255,255,.85) !important;
+}
+html body .an3WzG_crumb,
+html body .an3WzG_crumbCurrent,
+html body .an3WzG_crumbSep,
+html body .an3WzG_tab,
+html body .an3WzG_tabActive {
+  color: #3a1f33 !important;
+}
+html body .an3WzG_headerActions button,
+html body .an3WzG_headerUtilities button,
+html body .an3WzG_headerCorner button,
+html body .an3WzG_header svg {
+  color: #3a1f33 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body button.an3WzG_crumb:hover,
+html body .an3WzG_headerActions button:hover,
+html body .an3WzG_headerUtilities button:hover,
+html body .an3WzG_headerCorner button:hover {
+  background: rgba(255,255,255,.42) !important;
+}
+html body .an3WzG_headerActions .dscfja_label {
+  background: rgba(255,255,255,.86) !important;
+  color: #3a1f33 !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: none !important;
+}
+html body .an3WzG_headerActions .dscfja_label svg,
+html body .an3WzG_headerActions .dscfja_icon {
+  color: #3a1f33 !important;
+}
+html body .an3WzG_tabActive::after {
+  background: #3a1f33 !important;
+}
