@@ -42,6 +42,10 @@ assert.ok(host.includes("labelLucia: '空中花园'"));
 assert.ok(client.includes("'正在与露西亚共鸣'"), 'active resonance state uses the requested wording');
 assert.ok(!client.includes('已接通'), 'old call-state label removed');
 assert.ok(!client.includes('语音线路接通'), 'old call-state status removed');
+assert.ok(!client.includes('luc-status'), 'retired title-bar quote plate fully removed');
+assert.ok(!client.includes('PHASES_LUCIA'), 'retired title-bar quote rotation removed');
+assert.ok(!client.includes('固定台词'), 'retired fixed-line setting removed');
+assert.ok(client.includes('LUCIA_IDLE_LINES[index]'), 'nine vows still feed only the right-hand vow card');
 for (const piece of [
   'const SPLASH_SOURCES = [BOOT_SRC];',
   'const SPLASH_TOTAL_MS = 6400;',
@@ -64,6 +68,8 @@ assert.ok(!client.includes('auto = setTimeout(finish, 6400)'));
   assert.ok(!early.includes('rotate=setInterval('), 'early boot has no slideshow timer');
   assert.ok(early.includes('Math.max(2400,Date.now()-start+1000)'));
   assert.ok(early.includes('<div class="luc-early-bar"><i></i></div>'), 'progress-bar prelude present');
+  assert.ok(host.includes('filter:brightness(1.06) contrast(1.02) saturate(1.05)'), 'progress-bar prelude is lifted rather than crushed by the veil');
+  assert.ok(host.includes('rgba(18,7,10,.34),rgba(18,7,10,.06) 52%,rgba(18,7,10,.01)'), 'progress-bar prelude veil is lighter');
 }
 {
   const faceBlock = client.match(/const FACES = \[([\s\S]*?)\];    const skin = 'lucia';/);

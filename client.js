@@ -379,8 +379,7 @@ window.__ModuleLoader__.load({
       '  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.1),',
       '    inset 1px 0 0 rgba(255,255,255,.22)}',
       /*
-       * Dial key in the title bar, to the right of the status plate and left of the native window
-       * controls. It lives in the frame because the composer's dock card is not mounted until a
+       * Dial key in the title bar, left of the native window controls. It lives in the frame because the composer's dock card is not mounted until a
        * conversation has its first message, so a brand-new chat had no way to connect at all.
        *
        * `app-region: no-drag` is the important line: the title-bar strip is a window drag region, and
@@ -402,41 +401,6 @@ window.__ModuleLoader__.load({
       '  background:linear-gradient(180deg,#d9f7cf,#a8e79a);',
       '  border-color:#2f6b22}',
       '#luc-frame .luc-dial-key:focus-visible{outline:2px solid #2456d6;outline-offset:1px}',
-      /*
-       * Status plate in the middle of the title bar. It is the window's "state line": the text comes
-       * from the plugin settings today, and `setStatus()` is the seam a later feature can drive with
-       * per-action messages without touching this markup.
-       */
-      '#luc-frame .luc-status{position:absolute;left:50%;top:5px;transform:translateX(-50%);',
-      '  width:min(52%,calc(100vw - 560px),980px);height:30px;display:flex;align-items:center;justify-content:center;',
-      '  padding:0 22px;box-sizing:border-box;overflow:hidden;',
-      '  background:rgba(255,255,255,.72) !important;backdrop-filter:none !important;',
-      '  -webkit-backdrop-filter:none !important;',
-      /* Full pill: radius = half of the 30px height. A larger radius is clamped by CSS anyway. */
-      '  border-radius:15px;',
-      /* No inner glow: only the 1px bevels and the drop shadow remain. */
-      '  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.09),',
-      '    inset 1px 0 0 rgba(255,255,255,.14),',
-      '    0 1px 2px rgba(0,0,0,.25)}',
-      '#luc-frame .luc-status span{',
-      '  font:15px/1.2 "Microsoft YaHei","MS YaHei","PingFang SC","SimHei",sans-serif;letter-spacing:0;',
-      /* `min-width:0` lets the text shrink so the dial key can hold its seat without being overlapped. */
-      '  flex:1 1 auto;min-width:0;text-align:center;',
-      '  color:#3a1f33;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;',
-      '  text-shadow:0 1px 0 rgba(255,255,255,.8)}',
-      /* Blinking caret while a line is being typed out. */
-      '#luc-frame .luc-status span.is-typing::after{content:"\\258c";margin-left:2px;',
-      '  opacity:.85;animation:luc-caret 1s steps(1) infinite}',
-      '@keyframes luc-caret{0%,49%{opacity:.85}50%,100%{opacity:0}}',
-      /*
-       * Segments that are not her voice: an intruder reaching into the 异象空间. `paintSegments`
-       * wraps them in their own span, so these only ever recolour that run and leave the plate's
-       * phase tint alone. Two layers of glow (tight + wide) read as a CRT bloom on the dark plate.
-       */
-      '#luc-frame .luc-status span.luc-tone-alien{color:#ff6b6b !important;',
-      '  text-shadow:0 0 5px rgba(255,70,70,.95),0 0 14px rgba(255,0,0,.65),0 1px 0 rgba(0,0,0,.5)}',
-      '#luc-frame .luc-status span.luc-tone-ghost{color:#6bffa8 !important;',
-      '  text-shadow:0 0 5px rgba(90,255,160,.95),0 0 14px rgba(0,255,120,.6),0 1px 0 rgba(0,0,0,.5)}',
       /*
        * Deliberately no viewport inset: the app keeps its full size and the frame floats over its
        * edges. Any `#root` resizing (margin or padding) shifted the host's embedded account view
@@ -1049,18 +1013,10 @@ window.__ModuleLoader__.load({
         winctlBack.className = 'luc-winctl-back';
         bar.appendChild(winctlBack);
 
-        const statusPlate = document.createElement('div');
-        statusPlate.className = 'luc-status';
-        const statusText = document.createElement('span');
-        statusText.textContent = clampStatus(lookState.status) || pickLine(phaseName);
-        statusText.style.color = PHASES_LUCIA[phaseName].color;
-        statusPlate.appendChild(statusText);
-        bar.appendChild(statusPlate);
-
         /*
-         * Dial key. Lives in the frame's status plate, not in the composer dock: the dock's slot is
-         * not rendered until a conversation has a first message, and a fresh chat must still be
-         * able to connect. Kept as a child of the plate so it cannot overlap the status text.
+         * Dial key. It lives in the frame, not in the composer dock: the dock's slot is not
+         * rendered until a conversation has a first message, and a fresh chat must still be able
+         * to connect.
          */
         const dialKey = document.createElement('button');
         dialKey.type = 'button';
@@ -1634,15 +1590,8 @@ window.__ModuleLoader__.load({
     const PREF_ROUTE = '/lucia-theme/preset';
     /* One stored look: surface strength (tokens), video strength, a scrim, and the title-bar line. */
     const LOOK_KEY = 'lucia-theme.look.v1';
-    const STATUS_MAX = 80;
-    /*
-     * Tone names for the segments that are not 露西亚 speaking (an intruder on her line).
-     * Each maps to a glow rule in `FRAME_CSS` — `.luc-tone-alien` (red) / `.luc-tone-ghost` (green).
-     */
-    const TONE_ALIEN = 'alien';
-    const TONE_GHOST = 'ghost';
-    /* Idle chatter: the title-bar line rotates through these while the agent is not working. */
-        const LUCIA_IDLE_LINES = [
+    /* The nine vows for the right-hand vow card. They no longer drive any title-bar ticker. */
+    const LUCIA_IDLE_LINES = [
       '我会记得你，直到红莲熄灭的那一天。',
       '誓约不是誓言，是我选择守护你的每一天。',
       '深红燃烧过的地方，留下过我的名字。',
@@ -1653,22 +1602,6 @@ window.__ModuleLoader__.load({
       '玫瑰会凋零，但我的誓约不会。',
       '每一次燃烧，都是为了再次确认你的温度。',
     ];
-    const PHASES_LUCIA = {
-      idle: { lines: LUCIA_IDLE_LINES, interval: 20000, color: '#D8A5A0' },
-      working: { lines: LUCIA_IDLE_LINES, interval: 10000, color: '#E8B4B0' },
-      approval: { lines: LUCIA_IDLE_LINES, interval: 10000, color: '#FFE1E6' },
-      error: { lines: LUCIA_IDLE_LINES, interval: 10000, color: '#C94F5C' },
-    };
-
-    const pickIndex = { idle: -1, working: -1, approval: -1, error: -1 };
-    let lineCursor = -1;
-    let phaseName = 'idle';
-    let phaseTimer = 0;
-    /* Per-character typing of the plate text. */
-    const TYPE_MS = 42;
-    let typeTimer = 0;
-    let typeToken = 0;
-
     /*
      * `LOOK_DEFAULTS` is only the last-resort fallback (broken/absent preset). The shipped look is
      * `PRESET`, baked in at build time from `assets/preset.json`, so every install — and every
@@ -1678,7 +1611,6 @@ window.__ModuleLoader__.load({
       surface: 100,
       video: 100,
       veil: 0,
-      status: '',
       frame: true,
       scene: 1,
       splash: true,
@@ -1688,7 +1620,7 @@ window.__ModuleLoader__.load({
       personaWork: false,
     };
     /* Injected by build.py: `assets/preset.json`. Never fetched, never written at runtime. */
-    const PRESET = {"version": 1, "look": {"surface": 50, "video": 100, "veil": 14, "status": "", "frame": true, "scene": 1, "splash": true, "splashSound": true, "persona": false, "personaWork": false}, "face": 0};
+    const PRESET = {"version": 1, "look": {"surface": 50, "video": 100, "veil": 14, "frame": true, "scene": 1, "splash": true, "splashSound": true, "persona": false, "personaWork": false}, "face": 0};
     let lookState = Object.assign({}, LOOK_DEFAULTS);
     let themeSeat = null;
     let surfaceOff = null;
@@ -1720,23 +1652,6 @@ window.__ModuleLoader__.load({
       return Math.max(0, Math.min(100, Math.round(number)));
     }
 
-    function clampStatus(value) {
-      if (typeof value !== 'string') return '';
-      return value.trim().slice(0, STATUS_MAX);
-    }
-
-    /** Next line for one phase, never the same one twice in a row. */
-    function pickLine(name) {
-      const table = PHASES_LUCIA;
-      const conf = table[name];
-      if (!conf || conf.lines.length === 0) return '';
-      const lines = conf.lines;
-      /* Strict order: one shared cursor so a phase change cannot restart the cycle. */
-      lineCursor = (lineCursor + 1) % lines.length;
-      pickIndex[name] = lineCursor;
-      return lines[lineCursor];
-    }
-
     /**
      * Shape one parsed blob into a complete look, clamping every field.
      *
@@ -1751,7 +1666,6 @@ window.__ModuleLoader__.load({
         surface: clampPercent(source.surface, LOOK_DEFAULTS.surface),
         video: clampPercent(source.video, LOOK_DEFAULTS.video),
         veil: clampPercent(source.veil, LOOK_DEFAULTS.veil),
-        status: clampStatus(source.status),
         frame: source.frame !== false,
         scene: Math.max(1, Math.min(SCENE_LIST.length, Number(source.scene) || 1)),
         splash: source.splash !== false,
@@ -1899,144 +1813,6 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Type one line into the plate, character by character.
-     *
-     * A new call cancels the previous run (`typeToken` guards the stale interval), so a phase
-     * switch mid-sentence does not interleave two lines.
-     */
-    function setStatus(text) {
-      if (typeof document === 'undefined') return;
-      const plate = document.querySelector('#luc-frame .luc-status span');
-      if (!plate) return;
-      /* A line is either plain text or `[text, tone]` segments (see `lineSegments`). */
-      const segments = lineSegments(text);
-      const length = segments.reduce(function (sum, segment) {
-        return sum + segment.text.length;
-      }, 0);
-      if (typeTimer) {
-        clearInterval(typeTimer);
-        typeTimer = 0;
-      }
-      typeToken += 1;
-      const token = typeToken;
-      plate.textContent = '';
-      plate.classList.add('is-typing');
-      if (length === 0) {
-        plate.classList.remove('is-typing');
-        return;
-      }
-      let shown = 0;
-      typeTimer = setInterval(function () {
-        if (token !== typeToken) return;
-        shown += 1;
-        paintSegments(plate, segments, shown);
-        if (shown >= length) {
-          clearInterval(typeTimer);
-          typeTimer = 0;
-          plate.classList.remove('is-typing');
-        }
-      }, TYPE_MS);
-    }
-
-    /**
-     * Normalise one status entry into `{ text, tone }` segments.
-     *
-     * Accepted shapes: a plain string; an array of parts, where each part is either a string or a
-     * `[text, tone]` pair. Everything else yields no segments (the plate simply stays empty).
-     * @param {unknown} entry one entry from a phase's line list, or the pinned settings line.
-     * @returns {Array<{text: string, tone: string}>}
-     */
-    function lineSegments(entry) {
-      if (typeof entry === 'string') return [{ text: entry, tone: '' }];
-      if (!Array.isArray(entry)) return [];
-      const out = [];
-      for (const part of entry) {
-        if (typeof part === 'string') {
-          out.push({ text: part, tone: '' });
-        } else if (Array.isArray(part) && typeof part[0] === 'string') {
-          out.push({ text: part[0], tone: typeof part[1] === 'string' ? part[1] : '' });
-        }
-      }
-      return out;
-    }
-
-    /**
-     * Paint the first `limit` characters of the segments into the plate, keeping each tone in its
-     * own span. Text nodes are used throughout, so a line can never inject markup.
-     * @param {HTMLElement} plate the inner span of the status plate.
-     * @param {Array<{text: string, tone: string}>} segments normalised line.
-     * @param {number} limit characters to show (typewriter cursor position).
-     */
-    function paintSegments(plate, segments, limit) {
-      plate.textContent = '';
-      let left = limit;
-      for (const segment of segments) {
-        if (left <= 0) break;
-        const visible = segment.text.slice(0, left);
-        left -= visible.length;
-        if (segment.tone) {
-          const span = document.createElement('span');
-          span.className = 'luc-tone-' + segment.tone;
-          span.textContent = visible;
-          plate.appendChild(span);
-        } else {
-          plate.appendChild(document.createTextNode(visible));
-        }
-      }
-    }
-
-    /** A settings override pins the plate; otherwise it drops back to the idle rotation. */
-    function refreshStatus(look) {
-      const custom = clampStatus(look.status);
-      if (custom !== '') {
-        setStatus(custom);
-        return;
-      }
-      paintPhaseColor();
-      setStatus(pickLine(phaseName));
-    }
-
-    /** Tint the plate's text for the current phase (idle lavender / work blue / approval amber / error red). */
-    function paintPhaseColor() {
-      if (typeof document === 'undefined') return;
-      const span = document.querySelector('#luc-frame .luc-status span');
-      const table = PHASES_LUCIA;
-      const conf = table[phaseName];
-      if (span && conf) span.style.color = conf.color;
-    }
-
-    function restartPhaseTimer() {
-      if (phaseTimer) clearInterval(phaseTimer);
-      const conf = PHASES_LUCIA[phaseName];
-      if (!conf) return;
-      phaseTimer = setInterval(function () {
-        if (clampStatus(lookState.status) !== '') return;
-        setStatus(pickLine(phaseName));
-      }, conf.interval);
-    }
-
-    /** Switch agent state: repaint the colour, show a fresh line, and re-arm the rotation timer. */
-    function setPhase(name) {
-      if (!PHASES_LUCIA[name]) return;
-      const changed = name !== phaseName;
-      phaseName = name;
-      paintPhaseColor();
-      if (clampStatus(lookState.status) === '' && changed) setStatus(pickLine(name));
-      restartPhaseTimer();
-    }
-
-    function stopPhaseTimer() {
-      if (phaseTimer) clearInterval(phaseTimer);
-      phaseTimer = 0;
-    }
-
-    /** Session hooks report here; precedence is error > approval > working > idle. */
-    function reportSessionState(state) {
-      const next = state.error ? 'error' : state.pending ? 'approval' : state.running ? 'working' : 'idle';
-      setPhase(next);
-    }
-
-    /**
      * Turn the whole window chrome on or off at runtime. Off drops the overlay and the backdrop and
      * restores the stock look — the escape hatch for surfaces a native WebContentsView covers.
      */
@@ -2062,7 +1838,6 @@ window.__ModuleLoader__.load({
       applySurface(look.surface);
       applyFrame(look.frame !== false);
       applyBackdropLook(look);
-      refreshStatus(look);
       syncPersona(look);
       notifyLook(look);
     }
@@ -2140,11 +1915,6 @@ window.__ModuleLoader__.load({
           /* nothing left to try */
         }
       }
-      try {
-        setStatus('正在与露西亚共鸣。');
-      } catch (error) {
-        /* the plate may not be mounted yet */
-      }
     }
 
     /** Turn the card off from the dock button (the Settings checkbox calls the same state path). */
@@ -2164,11 +1934,6 @@ window.__ModuleLoader__.load({
         } catch (ignored) {
           /* nothing left to try */
         }
-      }
-      try {
-        setStatus('共鸣已结束。');
-      } catch (error) {
-        /* the plate may not be mounted */
       }
     }
 
@@ -2683,8 +2448,7 @@ window.__ModuleLoader__.load({
       '  font:700 11px/1.2 "Source Han Serif SC","思源宋体","Microsoft YaHei",serif;letter-spacing:.04em;',
       '  color:#3a1f33;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);',
       '  box-shadow:0 0 8px -2px rgba(143,220,240,.75)}',
-      /* header: no plate, no frosted glass — the wallpaper stays visible */
-      'html body #luc-frame .luc-status{display:none !important}',
+      /* header: no frosted glass — the wallpaper stays visible */
       'html body #luc-frame .luc-frame-top{background:transparent !important;border-bottom:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}',
       'html body .an3WzG_header{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-bottom:0 !important;box-shadow:none !important}',
       /* right card: the nine lines, sized like the old monitor card */
@@ -2912,12 +2676,10 @@ window.__ModuleLoader__.load({
     /* Sidebar floor: the system id line and the oversized 9072 watermark. */
     /* Bottom dock status: an in-world line with a live clock, self-healing like the side deco. */
 
-    /* Header cleanup: hide the rotating plate and drop the frosted band, self-healing. */
+    /* Header cleanup: drop the frosted band, self-healing. */
     function mountHeaderClean() {
       if (typeof document === 'undefined') return;
       const ensure = function () {
-        const plate = document.querySelector('#luc-frame .luc-status');
-        if (plate) plate.style.setProperty('display', 'none', 'important');
         const band = document.querySelector('#luc-frame .luc-frame-top');
         if (band) {
           band.style.setProperty('background', 'transparent', 'important');
@@ -3536,13 +3298,11 @@ window.__ModuleLoader__.load({
       const pressure = useProjection('contextPressure');
 
       /*
-       * Agent state for the title-bar plate. All three hooks come from the dock slot's standard
-       * props; every selector is defensive because these snapshots are host-owned shapes.
+       * Dock state for the status LED, from the dock slot's standard snapshots. The selector is
+       * defensive because these snapshots are host-owned shapes.
        */
       const sessionId = props.sessionId;
       const useSessions = props.useSessions;
-      const useSessionStatus = props.useSessionStatus;
-      const useChat = props.useChat;
       const running = useSessions
         ? useSessions(function (snapshot) {
             if (!sessionId || !snapshot || !snapshot.byId) return false;
@@ -3550,32 +3310,6 @@ window.__ModuleLoader__.load({
             return !!(entry && entry.running);
           })
         : false;
-      const pending = useSessionStatus
-        ? useSessionStatus(function (snapshot) {
-            if (!sessionId || !snapshot || typeof snapshot.get !== 'function') return false;
-            const entry = snapshot.get(sessionId);
-            return !!(entry && entry.pendingInteraction);
-          })
-        : false;
-      const failed = useChat
-        ? useChat(function (chat) {
-            const nodes = chat && chat.legacy && chat.legacy.nodes;
-            if (!nodes || nodes.length === 0) return false;
-            const last = nodes[nodes.length - 1];
-            return !!(last && last.kind === 'turn-error');
-          })
-        : false;
-
-      React.useEffect(
-        function () {
-          try {
-            reportSessionState({ running: !!running, pending: !!pending, error: !!failed });
-          } catch (error) {
-            /* a host shape change must not break the card */
-          }
-        },
-        [running, pending, failed],
-      );
 
       /*
        * Portrait cycling. `face` is the persisted index; `emi` holds the interference class for
@@ -4239,27 +3973,6 @@ window.__ModuleLoader__.load({
         ),
         h(
           'div',
-          { className: 'luc-set-row', key: 'status' },
-          h('div', { className: 'luc-set-name' }, '固定台词'),
-          h('input', {
-            className: 'luc-set-input',
-            type: 'text',
-            maxLength: STATUS_MAX,
-            value: look.status,
-            placeholder: '留空 = 按状态自动换台词',
-            'aria-label': '固定台词',
-            onChange: function (event) {
-              update('status', String(event.target.value).slice(0, STATUS_MAX));
-            },
-          }),
-        ),
-        h(
-          'p',
-          { className: 'luc-set-sub' },
-          '留空时按状态自动轮换台词；填了就一直显示这句。',
-        ),
-        h(
-          'div',
           { className: 'luc-set-row', key: 'persona' },
           h('div', { className: 'luc-set-name' }, '角色扮演'),
           h(
@@ -4520,14 +4233,8 @@ window.__ModuleLoader__.load({
           }
           applyLook(lookState);
           ensureLiquidFilter();
-          restartPhaseTimer();
           ctx.effect(function () {
             return function () {
-              stopPhaseTimer();
-              if (typeTimer) {
-                clearInterval(typeTimer);
-                typeTimer = 0;
-              }
               try {
                 if (surfaceOff) surfaceOff();
                 if (extraOff) extraOff();
