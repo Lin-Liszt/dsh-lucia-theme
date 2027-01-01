@@ -33,7 +33,7 @@ An unofficial, non-commercial Lucia: Pyroath fan theme for [DeepSeek Harness](ht
 
 ## 安装
 
-需要 DSH `>= 0.2.2-rc.1`。从仓库安装：
+需要 DSH `>= 0.4.0-rc.2`（0.4.x 系列）。从仓库安装：
 
 ```sh
 dsh plugin --profile <profile> add https://github.com/Lin-Liszt/dsh-lucia-theme
